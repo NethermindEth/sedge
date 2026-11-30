@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Optimism: op-node `v1.18.2`, op-geth `v1.101702.2`.
   - Arbitrum: nethermind-arbitrum `0.2.0`, nitro-node `v3.10.1-d7f07be`.
 
+### Fixed
+- Lodestar beacon node failing to start on Lodestar v2.0.0: removed the `--eth1` and `--eth1.depositContractDeployBlock` flags dropped upstream.
+
 ## [v1.9.0] - 2025-03-27
 
 ### Added
