@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- xone (xOneRS), an experimental execution client, for Hoodi and Sepolia. The default image is pinned by digest.
+
 ### Changed
 - Updated execution, consensus, validator, distributed validator, Optimism, Taiko, and Aztec client images.
 

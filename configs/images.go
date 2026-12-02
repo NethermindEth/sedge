@@ -23,6 +23,7 @@ var ClientImages struct {
 		Besu       Image `yaml:"besu"`
 		Nethermind Image `yaml:"nethermind"`
 		Erigon     Image `yaml:"erigon"`
+		Xone       Image `yaml:"xone"`
 	}
 	Consensus struct {
 		Lighthouse Image `yaml:"lighthouse"`

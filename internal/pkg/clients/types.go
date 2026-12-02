@@ -58,6 +58,8 @@ func (c *Client) setExecutionImage(image string) {
 		c.Image = valueOrDefault(image, configs.ClientImages.Execution.Nethermind.String())
 	case "erigon":
 		c.Image = valueOrDefault(image, configs.ClientImages.Execution.Erigon.String())
+	case "xone":
+		c.Image = valueOrDefault(image, configs.ClientImages.Execution.Xone.String())
 	}
 }
 

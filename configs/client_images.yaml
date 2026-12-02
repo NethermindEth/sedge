@@ -11,6 +11,9 @@ execution:
   erigon:
     name: erigontech/erigon
     version: v3.5.4
+  xone:
+    name: xonesh/xone
+    version: 0.2.11@sha256:ee8354a837a837702cb6f9fdd8792ff96e80cd914f517b6aea6d9580453f38d5
 consensus:
   lighthouse:
     name: sigp/lighthouse
