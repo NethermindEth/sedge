@@ -40,6 +40,10 @@ update-client "Nethermind" "execution" ".execution.nethermind" "$NETHERMIND_LATE
 ERIGON_LATEST=$(curl -H "Authorization: Bearer $PAT" -sL https://api.github.com/repos/ledgerwatch/erigon/releases/latest | jq -r ".tag_name")
 update-client "Erigon" "execution" ".execution.erigon" "$ERIGON_LATEST"
 
+# xone (experimental; the image is pinned by digest, so a new release needs the digest set by hand)
+XONE_LATEST=$(curl -H "Authorization: Bearer $PAT" -sL https://api.github.com/repos/xOneSH/xone-rs/releases/latest | jq -r ".tag_name")
+update-client "xone" "execution" ".execution.xone" "${XONE_LATEST#v}"
+
 # Lighthouse
 LIGHTHOUSE_LATEST_VERSION=$(curl -H "Authorization: Bearer $PAT" -sL https://api.github.com/repos/sigp/lighthouse/releases/latest | jq -r ".tag_name")
 update-client "Lighthouse" "consensus" ".consensus.lighthouse" "$LIGHTHOUSE_LATEST_VERSION"

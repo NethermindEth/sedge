@@ -32,7 +32,9 @@ func TestSupportedClients(t *testing.T) {
 	}{
 		{"execution", "gnosis", []string{"nethermind", "erigon"}, false},
 		{"consensus", "gnosis", utils.Filter(AllClients["consensus"], func(c string) bool { return c != "prysm" }), false},
-		{"execution", "mainnet", AllClients["execution"], false},
+		{"execution", "mainnet", utils.Filter(AllClients["execution"], func(c string) bool { return c != "xone" }), false},
+		{"execution", "hoodi", AllClients["execution"], false},
+		{"execution", "sepolia", AllClients["execution"], false},
 		{"consensus", "mainnet", AllClients["consensus"], false},
 		{"validator", "mainnet", AllClients["validator"], false},
 		{"distributedValidator", "sepolia", AllClients["distributedValidator"], false},
@@ -143,7 +145,7 @@ func TestClients(t *testing.T) {
 			map[string][]string{
 				"validator":            {"lighthouse", "prysm", "teku", "lodestar", "nimbus"},
 				"consensus":            {"lighthouse", "prysm", "teku", "lodestar", "nimbus"},
-				"execution":            {"nethermind", "geth", "besu", "erigon"},
+				"execution":            {"nethermind", "geth", "besu", "erigon", "xone"},
 				"distributedValidator": {"charon"},
 			},
 			[]string{"consensus", "execution", "validator", "distributedValidator"},

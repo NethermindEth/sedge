@@ -55,6 +55,13 @@ func TestSetImageOrDefault_Execution(t *testing.T) {
 			},
 			expectedImage: *regexp.MustCompile(`^erigontech/erigon:v\d+\.\d+\.\d+$`),
 		},
+		{
+			client: Client{
+				Name: "xone",
+				Type: "execution",
+			},
+			expectedImage: *regexp.MustCompile(`^xonesh/xone:\d+\.\d+\.\d+@sha256:[0-9a-f]{64}$`),
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.client.Name, func(t *testing.T) {
