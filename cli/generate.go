@@ -340,6 +340,12 @@ func runGenCmd(out io.Writer, flags *GenCmdFlags, sedgeAction actions.SedgeActio
 	if err != nil {
 		return err
 	}
+	if network == configs.NetworkMainnet && combinedClients.Execution != nil && combinedClients.Execution.Name == "erigon" {
+		log.Warn(configs.ErigonMemoryWarning)
+	}
+	if combinedClients.Optimism != nil && combinedClients.L2Execution != nil && combinedClients.L2Execution.Name == "opgeth" {
+		log.Warn(configs.OpGethEndOfSupportWarning)
+	}
 
 	// Mkdir generation path if doesn't exist
 	err = initGenPath(generationPath)

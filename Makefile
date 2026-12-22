@@ -74,8 +74,9 @@ install-gofumpt: ## install gofumpt
 install-mockgen: ## install mockgen
 	go install github.com/golang/mock/mockgen@v1.6.0 
 
+# Newer abigen generates code that needs a newer go-ethereum than the one in go.mod, and older ones don't build with Go >= 1.23
 install-abigen: ## install abigen
-	go install github.com/ethereum/go-ethereum/cmd/abigen@latest
+	go install github.com/ethereum/go-ethereum/cmd/abigen@v1.14.8
 
 install-deps: | install-gofumpt install-mockgen install-abigen ## Install some project dependencies
 

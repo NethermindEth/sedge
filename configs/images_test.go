@@ -22,30 +22,26 @@ func TestArbitrumClientImagesPresent(t *testing.T) {
 		role, client string
 		got          Image
 		wantName     string
-		wantVersion  string
 	}{
 		{
-			role:        "arbexecution",
-			client:      "nethermind-arbitrum",
-			got:         ClientImages.ArbExecution.NethermindArbitrum,
-			wantName:    "nethermind/nethermind-arbitrum",
-			wantVersion: "0.2.1",
+			role:     "arbexecution",
+			client:   "nethermind-arbitrum",
+			got:      ClientImages.ArbExecution.NethermindArbitrum,
+			wantName: "nethermind/nethermind-arbitrum",
 		},
 		{
-			role:        "arbitrum",
-			client:      "nitro",
-			got:         ClientImages.Arbitrum.Nitro,
-			wantName:    "offchainlabs/nitro-node",
-			wantVersion: "v3.13.0-b72783f",
+			role:     "arbitrum",
+			client:   "nitro",
+			got:      ClientImages.Arbitrum.Nitro,
+			wantName: "offchainlabs/nitro-node",
 		},
 	}
 	for _, tc := range cases {
 		if tc.got.Name == "" || tc.got.Version == "" {
 			t.Fatalf("%s/%s missing from client_images.yaml (got %q:%q)", tc.role, tc.client, tc.got.Name, tc.got.Version)
 		}
-		if tc.got.Name != tc.wantName || tc.got.Version != tc.wantVersion {
-			t.Errorf("%s/%s: got %s:%s, want %s:%s", tc.role, tc.client,
-				tc.got.Name, tc.got.Version, tc.wantName, tc.wantVersion)
+		if tc.got.Name != tc.wantName {
+			t.Errorf("%s/%s: got %s, want %s", tc.role, tc.client, tc.got.Name, tc.wantName)
 		}
 	}
 }

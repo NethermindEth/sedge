@@ -22,6 +22,7 @@ const (
 	DefaultAuthPortEL          uint16 = 8551
 	DefaultWSPortEL            uint16 = 8546
 	DefaultDiscoveryPortCL     uint16 = 9000
+	DefaultQuicPortCL          uint16 = 9001
 	DefaultMetricsPortCL       uint16 = 5054
 	DefaultApiPortCL           uint16 = 4000
 	DefaultAdditionalApiPortCL uint16 = 4001

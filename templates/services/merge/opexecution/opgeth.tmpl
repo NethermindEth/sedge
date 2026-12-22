@@ -36,6 +36,7 @@
       - --rollup.sequencerhttp=${OP_SEQUENCER_HTTP}
       - --op-network={{.NetworkPrefix}}-${NETWORK}
       - --datadir=/op_geth/data
+      - --port={{.ElL2DiscoveryPort}}
       - --discovery.port={{.ElL2DiscoveryPort}}
       - --metrics=true
       - --metrics.addr=0.0.0.0
