@@ -418,6 +418,8 @@ func TestGenerateDockerCompose(t *testing.T) {
 				if tc.genData.LatestVersion {
 					if tc.genData.ConsensusClient.Modified {
 						assert.True(t, strings.HasSuffix(named.String(), tc.genData.ConsensusClient.Image))
+					} else if tc.genData.ConsensusClient.Name == "lighthouse" && tc.genData.Network == configs.NetworkHoodi {
+						assert.False(t, strings.HasSuffix(named.String(), ":latest"), "stable Lighthouse doesn't work on hoodi")
 					} else if tc.genData.ConsensusClient.Name == "nimbus" {
 						assert.True(t, strings.HasSuffix(named.String(), ":multiarch-latest"))
 					} else if tc.genData.ConsensusClient.Name == "prysm" {
@@ -487,6 +489,8 @@ func TestGenerateDockerCompose(t *testing.T) {
 				if tc.genData.LatestVersion {
 					if tc.genData.ValidatorClient.Modified {
 						assert.True(t, strings.HasSuffix(named.String(), tc.genData.ValidatorClient.Image))
+					} else if tc.genData.ValidatorClient.Name == "lighthouse" && tc.genData.Network == configs.NetworkHoodi {
+						assert.False(t, strings.HasSuffix(named.String(), ":latest"), "stable Lighthouse doesn't work on hoodi")
 					} else if tc.genData.ValidatorClient.Name == "nimbus" {
 						assert.True(t, strings.HasSuffix(named.String(), ":multiarch-latest"))
 					} else if tc.genData.ValidatorClient.Name == "prysm" {

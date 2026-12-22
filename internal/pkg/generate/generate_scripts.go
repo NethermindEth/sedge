@@ -631,9 +631,9 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		TaikoImageVersion:          taikoImage,
 		SurgeImageVersion:          surgeImage,
 		ElDataDir:                  "./" + configs.ExecutionDir,
-		CcImage:                    imageOrEmpty(cls[consensus], gd.LatestVersion),
+		CcImage:                    networkImage(gd.Network, cls[consensus], gd.LatestVersion),
 		CcDataDir:                  "./" + configs.ConsensusDir,
-		VlImage:                    imageOrEmpty(cls[validator], gd.LatestVersion),
+		VlImage:                    networkImage(gd.Network, cls[validator], gd.LatestVersion),
 		VlDataDir:                  "./" + configs.ValidatorDir,
 		ExecutionApiURL:            executionApiUrl,
 		ExecutionAuthURL:           executionAuthUrl,
@@ -837,6 +837,16 @@ func latestTag(cls *clients.Client) (string, bool) {
 		return "", false
 	}
 	return "latest", true
+}
+
+// networkImage returns the image of the client for the network, which differs from the default one
+// when the stable release doesn't work there. Custom images are kept.
+func networkImage(network string, cls *clients.Client, latest bool) string {
+	if network == configs.NetworkHoodi && cls != nil && cls.Name == "lighthouse" && !cls.Modified {
+		// Stable releases have the Gloas fork, active on hoodi, disabled. Remove it when v8.4.0 is released.
+		return "sigp/lighthouse:v8.4.0-rc.2"
+	}
+	return imageOrEmpty(cls, latest)
 }
 
 // imageOrEmpty returns the image of the client if it is not nil, otherwise returns an empty string

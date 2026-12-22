@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `taiko-full-node` and `surge-full-node` failing when `--l2-execution` is not set.
 - Execution clients listening on their default P2P port instead of the published one, which blocked incoming peers on all L2 nodes.
 - QUIC port of the consensus clients not being published.
+- Lighthouse failing its checkpoint sync on hoodi since the Gloas fork: hoodi uses `v8.4.0-rc.2`, because the stable release has the fork disabled.
 - `arb-full-node` leaving the L1 URLs of the Nitro node empty when it runs its own L1.
 - `make generate` producing code that doesn't compile.
 - Lodestar beacon node failing to start on Lodestar v2.0.0: removed the `--eth1` and `--eth1.depositContractDeployBlock` flags dropped upstream.

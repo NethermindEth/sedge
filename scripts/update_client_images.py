@@ -16,11 +16,12 @@ from urllib.request import urlretrieve
 YAML_FILE = os.path.join(os.path.dirname(__file__), '..', 'configs', 'client_images.yaml')
 
 TAG = re.compile(r'(?P<prefix>.*?)(?P<version>\d+(?:\.\d+)+)(?P<hash>-[0-9a-f]{7,40})?')
-IMAGE = re.compile(r'(\s+name:\s+(\S+)\n\s+version:\s+)(\S+)')
+IMAGE = re.compile(r'((\w+):\n\s+name:\s+(\S+)\n\s+version:\s+)(\S+)')
 
-# Images that must stay on the pinned tag
+# Clients that must stay on the pinned tag
 SKIP = {
-    'us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth': 'end of support, newer releases are library only',
+    'opgeth': 'end of support, newer releases are library only',
+    'opnethermind': 'Nethermind releases after 2.3.0 do not include OP Stack support',
 }
 
 
@@ -64,10 +65,9 @@ def main():
     failed = False
     with tempfile.TemporaryDirectory() as directory:
         crane = download_crane(directory)
-        for image, current in sorted({(m[2], m[3]) for m in IMAGE.finditer(content)}):
-            if image in SKIP:
-                print(f'[{image}] skipped: {SKIP[image]}')
-                continue
+        for client in sorted({m[2] for m in IMAGE.finditer(content)} & SKIP.keys()):
+            print(f'[{client}] skipped: {SKIP[client]}')
+        for image, current in sorted({(m[3], m[4]) for m in IMAGE.finditer(content) if m[2] not in SKIP}):
             if parse(current) is None:
                 print(f'[{image}] skipped: {current} is not a release tag')
                 continue
@@ -80,7 +80,7 @@ def main():
             print(f'[{image}] {current} -> {updates[image, current]}')
 
     with open(YAML_FILE, 'w') as f:
-        f.write(IMAGE.sub(lambda m: m[1] + updates.get((m[2], m[3]), m[3]), content))
+        f.write(IMAGE.sub(lambda m: m[1] + (m[4] if m[2] in SKIP else updates.get((m[3], m[4]), m[4])), content))
     sys.exit(failed)
 
 
