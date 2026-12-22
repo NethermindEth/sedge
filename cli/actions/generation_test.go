@@ -420,6 +420,8 @@ func TestGenerateDockerCompose(t *testing.T) {
 						assert.True(t, strings.HasSuffix(named.String(), tc.genData.ConsensusClient.Image))
 					} else if tc.genData.ConsensusClient.Name == "nimbus" {
 						assert.True(t, strings.HasSuffix(named.String(), ":multiarch-latest"))
+					} else if tc.genData.ConsensusClient.Name == "prysm" {
+						assert.True(t, strings.HasSuffix(named.String(), ":stable"))
 					} else {
 						assert.True(t, strings.HasSuffix(named.String(), ":latest"))
 					}
@@ -487,6 +489,8 @@ func TestGenerateDockerCompose(t *testing.T) {
 						assert.True(t, strings.HasSuffix(named.String(), tc.genData.ValidatorClient.Image))
 					} else if tc.genData.ValidatorClient.Name == "nimbus" {
 						assert.True(t, strings.HasSuffix(named.String(), ":multiarch-latest"))
+					} else if tc.genData.ValidatorClient.Name == "prysm" {
+						assert.True(t, strings.HasSuffix(named.String(), ":stable"))
 					} else {
 						assert.True(t, strings.HasSuffix(named.String(), ":latest"))
 					}

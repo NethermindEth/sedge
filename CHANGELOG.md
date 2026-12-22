@@ -12,13 +12,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Bump pinned client images to latest stable releases:
-  - Execution: geth `v1.17.3`, besu `26.5.0`, nethermind `1.37.2` (shared with op-execution and t-execution), erigon `v3.4.2`.
-  - Consensus & Validator: lodestar `v1.43.0`, prysm `v7.1.4`, nimbus `multiarch-v26.8.0`.
-  - DV: charon `v1.10.1`.
-  - Optimism: op-node `v1.18.2`, op-geth `v1.101702.2`.
-  - Arbitrum: nethermind-arbitrum `0.2.0`, nitro-node `v3.10.1-d7f07be`.
+  - Execution: geth `v1.17.11`, besu `26.12.1`, nethermind `2.3.0` (shared with op-execution and t-execution), erigon `v3.8.3`, reth `v2.12.1`.
+  - Consensus & Validator: lighthouse `v8.3.3`, lodestar `v2.0.0`, teku `26.12.0`, prysm `v7.4.0`, nimbus `multiarch-v26.12.0`.
+  - DV: charon `v1.11.5`.
+  - Optimism: op-node `v1.22.0`, op-geth `v1.101702.2`, op-reth `v2.12.0` (now from the OP Labs registry).
+  - Taiko: taiko-client `taiko-alethia-client-v2.9.0`, taiko-geth `v2.9.0`.
+  - Arbitrum: nethermind-arbitrum `0.2.1`, nitro-node `v3.13.0-b72783f`.
+- `--fallback-execution-urls` is ignored for Prysm, which no longer supports fallback execution endpoints.
+- Raise the Lodestar beacon node heap limit to 8 GB, the minimum it recommends.
 
 ### Fixed
+- Besu failing to start: removed the `CLIQUE`, `EEA` and `PRIV` RPC modules dropped upstream.
+- Teku validator failing to start with MEV-Boost: removed the blinded blocks and gas limit flags dropped upstream.
+- Taiko nodes failing to start or to follow the chain: updated renamed flags, inbox contracts and bootnodes.
+- `--latest` using outdated or missing images for Prysm, op-node, op-reth and Nitro.
+- Hoodi ignoring the `--mev-boost-image` flag and always using `flashbots/mev-boost:1.9rc3`.
+- op-node treating op-geth as op-reth: `op-geth` nodes now set `--l2.enginekind=geth`, no longer the op-node default.
+- Nimbus receiving all the fallback execution URLs as a single argument.
+- Lodestar beacon node writing its logs outside its data volume.
 - Lodestar beacon node failing to start on Lodestar v2.0.0: removed the `--eth1` and `--eth1.depositContractDeployBlock` flags dropped upstream.
 
 ## [v1.9.0] - 2025-03-27

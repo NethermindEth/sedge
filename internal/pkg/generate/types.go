@@ -153,6 +153,7 @@ type DockerComposeData struct {
 	FallbackELUrls          []string
 	ElExtraFlags            []string
 	ElL2ExtraFlags          []string
+	OpEngineKind            string
 	OPExtraFlags            []string
 	TaikoExtraFlags         []string
 	SurgeExtraFlags         []string

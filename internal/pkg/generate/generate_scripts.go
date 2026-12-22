@@ -360,6 +360,12 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		arbInitMode = arb.initMode
 	}
 
+	// op-node defaults to "reth", which op-reth and Nethermind work with
+	opEngineKind := ""
+	if gd.L2ExecutionClient != nil && gd.L2ExecutionClient.Name == "opgeth" {
+		opEngineKind = "geth"
+	}
+
 	data := DockerComposeData{
 		Services:            gd.Services,
 		Network:             gd.Network,
@@ -389,6 +395,7 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		FallbackELUrls:      gd.FallbackELUrls,
 		ElExtraFlags:        gd.ElExtraFlags,
 		ElL2ExtraFlags:      gd.ElL2ExtraFlags,
+		OpEngineKind:        opEngineKind,
 		OPExtraFlags:        gd.OpExtraFlags,
 		NetworkPrefix:       gd.Chain,
 		ClExtraFlags:        gd.ClExtraFlags,
@@ -802,27 +809,35 @@ func joinIfNotEmpty(strs ...string) string {
 	return strings.Join(result, "-")
 }
 
+// latestTag returns the tag --latest resolves to for the client. It returns false when the
+// client's registry has no usable rolling tag, so the pinned image must be kept.
+func latestTag(cls *clients.Client) (string, bool) {
+	switch cls.Type {
+	case "taiko", "surge":
+		return "", false
+	}
+	switch cls.Name {
+	case "nimbus":
+		return "multiarch-latest", true
+	case "prysm":
+		// prysm's "latest" tag is stuck on v5.3.2, "stable" follows the releases
+		return "stable", true
+	case "opnode", "opreth", "nitro":
+		// op-node's "latest" tag is stuck on v1.16.6, op-reth and nitro don't publish one
+		return "", false
+	}
+	return "latest", true
+}
+
 // imageOrEmpty returns the image of the client if it is not nil, otherwise returns an empty string
 func imageOrEmpty(cls *clients.Client, latest bool) string {
-	if cls != nil {
-		if latest && !cls.Modified && cls.Type != "taiko" && cls.Type != "surge" {
-			if cls.Name == "nimbus" {
-				splits := strings.Split(cls.Image, ":")
-				splits[len(splits)-1] = "multiarch-latest"
-				return strings.Join(splits, ":")
-
-			} else if cls.Name == "prysm" {
-				splits := strings.Split(cls.Image, ":")
-				splits[len(splits)-1] = "v6.1.4"
-				return strings.Join(splits, ":")
-
-			} else {
-				splits := strings.Split(cls.Image, ":")
-				splits[len(splits)-1] = "latest"
-				return strings.Join(splits, ":")
-			}
-		}
-		return cls.Image
+	if cls == nil {
+		return ""
 	}
-	return ""
+	if latest && !cls.Modified {
+		if tag, ok := latestTag(cls); ok {
+			return cls.Image[:strings.LastIndex(cls.Image, ":")+1] + tag
+		}
+	}
+	return cls.Image
 }

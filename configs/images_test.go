@@ -29,14 +29,14 @@ func TestArbitrumClientImagesPresent(t *testing.T) {
 			client:      "nethermind-arbitrum",
 			got:         ClientImages.ArbExecution.NethermindArbitrum,
 			wantName:    "nethermind/nethermind-arbitrum",
-			wantVersion: "0.2.0",
+			wantVersion: "0.2.1",
 		},
 		{
 			role:        "arbitrum",
 			client:      "nitro",
 			got:         ClientImages.Arbitrum.Nitro,
 			wantName:    "offchainlabs/nitro-node",
-			wantVersion: "v3.10.1-d7f07be",
+			wantVersion: "v3.13.0-b72783f",
 		},
 	}
 	for _, tc := range cases {
