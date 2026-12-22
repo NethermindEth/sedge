@@ -15,7 +15,6 @@
       - {{.CustomNetworkConfigPath}}:/network_config/config.yml{{end}}{{end}}
     command:
       - --data-dir=/data
-      - --log-file=/data/logs/validator.log
       - --log-level=${VL_LOG_LEVEL}
       - --beacon-node={{if .Distributed}}${DV_API_URL}{{else}}${CC_API_URL}{{end}}
       - --metrics=true

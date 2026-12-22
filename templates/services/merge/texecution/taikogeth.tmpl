@@ -44,11 +44,11 @@
       - --authrpc.vhosts=*
       - --verbosity=3
       - --datadir=/taiko_geth/data
-      - --gpo.defaultprice=10000000
+      - --gpo.ignoreprice=25000000
       - --discovery.port={{.ElL2DiscoveryPort}}
       - --maxpeers=50
       - --maxpendpeers=0
-      - --bootnodes=${TAIKO_BOOTNODES}
+      - --bootnodes=${EC_L2_BOOTNODES}
       - --metrics=true
       - --metrics.addr=0.0.0.0
       - --metrics.port={{.ElL2MetricsPort}}{{range $flag := .ElL2ExtraFlags}}

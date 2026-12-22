@@ -21,7 +21,8 @@
       - --l1.trustrpc
       - --l2=${EC_OP_RPC_URL}
       - --l2.jwt-secret=/tmp/jwt/jwtsecret
-      - --syncmode=execution-layer
+      - --syncmode=execution-layer{{with .OpEngineKind}}
+      - --l2.enginekind={{.}}{{end}}
       {{if .ConsensusApiURL}}
       - --l1.beacon={{.ConsensusApiURL}}{{end}}{{range $flag := .OPExtraFlags}}
       - --{{$flag}}{{end}}{{if .LoggingDriver}}

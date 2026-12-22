@@ -119,7 +119,6 @@ func checkECBootnodesOnExecution(t *testing.T, data *GenData, compose, env io.Re
 		}
 		if composeData.Services.Execution != nil && data.ExecutionClient.Name == "nethermind" {
 			checkFlagOnCommands(t, composeData.Services.Execution.Command, "--Network.Bootnodes="+bootnodes)
-			checkFlagOnCommands(t, composeData.Services.Execution.Command, "--Discovery.Bootnodes="+bootnodes)
 			checkFlagOnCommands(t, composeData.Services.Execution.Command, "--Network.StaticPeers="+bootnodes)
 		}
 		if composeData.Services.Execution != nil && data.ExecutionClient.Name == "geth" {

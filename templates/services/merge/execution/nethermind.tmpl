@@ -36,7 +36,6 @@
       - --JsonRpc.EnginePort={{.ElAuthPort}}
       - --Network.DiscoveryPort={{.ElDiscoveryPort}}{{if .ECBootnodes}}
       - --Network.Bootnodes={{.ECBootnodes}}
-      - --Discovery.Bootnodes={{.ECBootnodes}}
       - --Network.StaticPeers={{.ECBootnodes}}{{end}}
       - --HealthChecks.Enabled=true
       - --Metrics.Enabled=true

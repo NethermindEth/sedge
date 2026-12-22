@@ -28,9 +28,7 @@
       - --metrics-port={{.VlMetricsPort}}{{with .FeeRecipient}}
       - --validators-proposer-default-fee-recipient=${FEE_RECIPIENT}{{end}}{{range $flag := .VlExtraFlags}}
       - --{{$flag}}{{end}}{{if .MevBoostOnValidator}}
-      - --validators-proposer-blinded-blocks-enabled=true
-      - --validators-builder-registration-default-enabled=true
-      - --Xvalidators-builder-registration-default-gas-limit=29000000{{end}}{{if .LoggingDriver}}
+      - --validators-builder-registration-default-enabled=true{{end}}{{if .LoggingDriver}}
     logging:
       driver: "{{.LoggingDriver}}"{{if eq .LoggingDriver "json-file"}}
       options:

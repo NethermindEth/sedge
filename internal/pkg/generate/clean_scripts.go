@@ -28,9 +28,9 @@ import (
 )
 
 var protectedFlags = map[string]bool{
-	"bootnodes":             true,
-	"bootstrap-node":        true,
-	"fallback-web3provider": true,
+	"bootnodes":      true,
+	"bootstrap-node": true,
+	"web3-url":       true,
 }
 
 /*
