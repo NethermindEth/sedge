@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Support `Plataberget` testnet for Ethereum node setup (Nethermind execution + Nimbus consensus only).
+- Support `alethia-reth` as Taiko execution client.
+- Warning when Erigon is chosen for mainnet, which needs at least 32 GB of RAM.
+- Warning when `op-geth` is chosen, which can't follow the OP Stack chains since the Karst upgrade.
 
 ### Changed
 - Bump pinned client images to latest stable releases:
@@ -20,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Arbitrum: nethermind-arbitrum `0.2.1`, nitro-node `v3.13.0-b72783f`.
 - `--fallback-execution-urls` is ignored for Prysm, which no longer supports fallback execution endpoints.
 - Raise the Lodestar beacon node heap limit to 8 GB, the minimum it recommends.
+- `op-geth` is no longer chosen when `op-full-node` gets no `--op-execution`.
 
 ### Fixed
 - Besu failing to start: removed the `CLIQUE`, `EEA` and `PRIV` RPC modules dropped upstream.
@@ -30,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - op-node treating op-geth as op-reth: `op-geth` nodes now set `--l2.enginekind=geth`, no longer the op-node default.
 - Nimbus receiving all the fallback execution URLs as a single argument.
 - Lodestar beacon node writing its logs outside its data volume.
+- `--op-execution` failing with the documented names `op-geth`, `op-reth` and `op-nethermind`.
+- `taiko-full-node` and `surge-full-node` failing when `--l2-execution` is not set.
+- Execution clients listening on their default P2P port instead of the published one, which blocked incoming peers on all L2 nodes.
+- QUIC port of the consensus clients not being published.
+- `arb-full-node` leaving the L1 URLs of the Nitro node empty when it runs its own L1.
+- `make generate` producing code that doesn't compile.
 - Lodestar beacon node failing to start on Lodestar v2.0.0: removed the `--eth1` and `--eth1.depositContractDeployBlock` flags dropped upstream.
 
 ## [v1.9.0] - 2025-03-27

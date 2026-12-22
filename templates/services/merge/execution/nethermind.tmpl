@@ -34,6 +34,7 @@
       - --JsonRpc.JwtSecretFile=/tmp/jwt/jwtsecret
       - --JsonRpc.EngineHost=0.0.0.0
       - --JsonRpc.EnginePort={{.ElAuthPort}}
+      - --Network.P2PPort={{.ElDiscoveryPort}}
       - --Network.DiscoveryPort={{.ElDiscoveryPort}}{{if .ECBootnodes}}
       - --Network.Bootnodes={{.ECBootnodes}}
       - --Network.StaticPeers={{.ECBootnodes}}{{end}}

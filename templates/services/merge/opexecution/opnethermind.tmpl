@@ -32,6 +32,7 @@
       - --JsonRpc.JwtSecretFile=/tmp/jwt/jwtsecret
       - --JsonRpc.EngineHost=0.0.0.0
       - --JsonRpc.EnginePort={{.ElL2AuthPort}}
+      - --Network.P2PPort={{.ElL2DiscoveryPort}}
       - --Network.DiscoveryPort={{.ElL2DiscoveryPort}}
       - --HealthChecks.Enabled=true
       - --Optimism.SequencerUrl=${OP_SEQUENCER_HTTP}

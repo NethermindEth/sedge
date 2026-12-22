@@ -72,6 +72,9 @@ texecution:
   taikogeth:
     name: us-docker.pkg.dev/evmchain/images/taiko-geth
     version: v2.9.0
+  alethiareth:
+    name: us-docker.pkg.dev/evmchain/images/alethia-reth
+    version: v1.5.1
   taikonethermind:
     name: nethermind/nethermind
     version: 2.3.0

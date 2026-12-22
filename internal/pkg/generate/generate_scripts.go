@@ -219,6 +219,7 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		"ELAuth":            configs.DefaultAuthPortEL,
 		"ELWS":              configs.DefaultWSPortEL,
 		"CLDiscovery":       configs.DefaultDiscoveryPortCL,
+		"CLQuic":            configs.DefaultQuicPortCL,
 		"CLMetrics":         configs.DefaultMetricsPortCL,
 		"CLApi":             configs.DefaultApiPortCL,
 		"CLAdditionalApi":   configs.DefaultAdditionalApiPortCL,
@@ -384,6 +385,7 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		ElAuthPort:          gd.Ports["ELAuth"],
 		ElWsPort:            gd.Ports["ELWS"],
 		ClDiscoveryPort:     gd.Ports["CLDiscovery"],
+		ClQuicPort:          gd.Ports["CLQuic"],
 		ClMetricsPort:       gd.Ports["CLMetrics"],
 		ClApiPort:           gd.Ports["CLApi"],
 		ClAdditionalApiPort: gd.Ports["CLAdditionalApi"],
@@ -593,6 +595,14 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		arbChainspec = arbCfg.chainspec
 		arbSnapshotURL = arbCfg.effectiveSnapshotURL
 	}
+	parentChainRPCURL := gd.ParentChainRPCURL
+	if parentChainRPCURL == "" {
+		parentChainRPCURL = executionApiUrl
+	}
+	parentChainBeacon := gd.ParentChainBeacon
+	if parentChainBeacon == "" {
+		parentChainBeacon = consensusApiUrl
+	}
 
 	executionWSApiURL := ""
 	if len(executionApiUrl) > 0 {
@@ -653,8 +663,8 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		ArbDataDir:                 "./" + configs.ArbitrumDir,
 		ArbChainspec:               arbChainspec,
 		ArbSnapshotURL:             arbSnapshotURL,
-		ParentChainRPCURL:          gd.ParentChainRPCURL,
-		ParentChainBeacon:          gd.ParentChainBeacon,
+		ParentChainRPCURL:          parentChainRPCURL,
+		ParentChainBeacon:          parentChainBeacon,
 	}
 
 	// Save to writer

@@ -2,6 +2,7 @@ package factory
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 
 	"github.com/NethermindEth/sedge/configs"
@@ -217,12 +218,26 @@ func (l *L2BaseInitializer) initializeL2(allClients clients.OrderedClients, flag
 		clientType: l.l2ExecutionType,
 		flagName:   flags.GetL2ExecutionName(),
 	}
+	if l.l2ExecutionType != arbExecution {
+		l2ExecConfig.flagName = stripNameHyphens(l2ExecConfig.flagName)
+	}
 	execClient, err := initializeClient(allClients, l2ExecConfig)
 	if err != nil {
 		return nil, nil, fmt.Errorf("%s L2 execution client initialization failed: %w", l.serviceType, err)
 	}
 
 	return l2Client, execClient, nil
+}
+
+// stripNameHyphens maps the documented L2 client names (op-reth, taiko-geth) to the internal
+// ones (opreth, taikogeth), keeping the image of a '<CLIENT>:<DOCKER_IMAGE>' value untouched.
+func stripNameHyphens(flagName string) string {
+	name, image, custom := strings.Cut(flagName, ":")
+	name = strings.ReplaceAll(name, "-", "")
+	if custom {
+		return name + ":" + image
+	}
+	return name
 }
 
 // OptimismNodeInitializer handles optimism client initialization
@@ -249,6 +264,13 @@ func NewOptimismNodeInitializer() *OptimismNodeInitializer {
 
 func (o *OptimismNodeInitializer) Initialize(allClients clients.OrderedClients, flags ClientFlags) (*clients.Client, error) {
 	o.flags = flags
+	if flags.GetL2ExecutionName() == "" {
+		// op-geth can't follow the OP Stack chains since the Karst upgrade, never pick it randomly
+		opExecClients := maps.Clone(allClients[opExecution])
+		delete(opExecClients, "opgeth")
+		allClients = maps.Clone(allClients)
+		allClients[opExecution] = opExecClients
+	}
 	client, execClient, err := o.initializeL2(allClients, flags)
 	if err != nil {
 		return nil, fmt.Errorf("failed to initialize optimism node: %w", err)
@@ -266,22 +288,6 @@ func (o *OptimismNodeInitializer) Initialize(allClients clients.OrderedClients, 
 		client.SetImageOrDefault(strings.Join(strings.Split(flags.GetOptimismName(), ":")[1:], ":"))
 		if err = clients.ValidateClient(client, optimism); err != nil {
 			return nil, err
-		}
-	}
-
-	// Handle L2 execution client name and image
-	if execClient != nil {
-		parts := strings.Split(flags.GetL2ExecutionName(), ":")
-		if len(parts) > 1 {
-			execClient.Name = strings.ReplaceAll(parts[0], "-", "")
-			if len(parts) > 1 {
-				execClient.Image = strings.Join(parts[1:], ":")
-				execClient.Modified = true
-			}
-			execClient.SetImageOrDefault(strings.Join(parts[1:], ":"))
-			if err = clients.ValidateClient(execClient, opExecution); err != nil {
-				return nil, err
-			}
 		}
 	}
 
@@ -348,20 +354,6 @@ func (t *TaikoNodeInitializer) Initialize(allClients clients.OrderedClients, fla
 		}
 	}
 
-	// Handle L2 execution client name and image
-	if execClient != nil {
-		parts := strings.Split(flags.GetL2ExecutionName(), ":")
-		execClient.Name = strings.ReplaceAll(parts[0], "-", "")
-		if len(parts) > 1 {
-			execClient.Image = strings.Join(parts[1:], ":")
-			execClient.Modified = true
-		}
-		execClient.SetImageOrDefault(strings.Join(parts[1:], ":"))
-		if err = clients.ValidateClient(execClient, tExecution); err != nil {
-			return nil, err
-		}
-	}
-
 	return client, nil
 }
 
@@ -419,20 +411,6 @@ func (t *SurgeNodeInitializer) Initialize(allClients clients.OrderedClients, fla
 		}
 	}
 
-	// Handle L2 execution client name and image
-	if execClient != nil {
-		parts := strings.Split(flags.GetL2ExecutionName(), ":")
-		execClient.Name = strings.ReplaceAll(parts[0], "-", "")
-		if len(parts) > 1 {
-			execClient.Image = strings.Join(parts[1:], ":")
-			execClient.Modified = true
-		}
-		execClient.SetImageOrDefault(strings.Join(parts[1:], ":"))
-		if err = clients.ValidateClient(execClient, sExecution); err != nil {
-			return nil, err
-		}
-	}
-
 	return client, nil
 }
 
@@ -474,9 +452,6 @@ func (a *ArbitrumNodeInitializer) Initialize(allClients clients.OrderedClients, 
 		return nil, fmt.Errorf("failed to initialize arbitrum node: %w", err)
 	}
 	a.execClient = execClient
-	// No post-processing needed: AllClients["arbexecution"] is "nethermind-arbitrum"
-	// verbatim, so initializeL2 handles name+image+validation for both clients without
-	// the hyphen-strip that Optimism's post-block applies.
 	return client, nil
 }
 

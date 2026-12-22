@@ -1,0 +1,38 @@
+name: Check client flags
+
+on:
+  pull_request:
+    paths:
+      - configs/client_images.yaml
+      - templates/**
+      - scripts/check_client_flags.py
+      - .github/workflows/check-client-flags.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check client flags
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [l1, optimism, taiko, arbitrum]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build sedge
+        run: make compile-sedge
+
+      - name: Start the clients with the generated flags
+        run: python3 scripts/check_client_flags.py ${{ matrix.group }}

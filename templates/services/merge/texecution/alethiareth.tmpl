@@ -1,0 +1,61 @@
+{{/* alethiareth.tmpl */}}
+{{ define "texecution" }}
+  execution-l2:
+    tty: true
+    environment:
+      - TERM=xterm-256color
+      - COLORTERM=truecolor
+    stop_grace_period: 3m
+    container_name: sedge-execution-taiko-client{{if .ContainerTag}}-{{.ContainerTag}}{{end}}
+    restart: unless-stopped
+    image: ${EC_L2_IMAGE_VERSION}
+    networks:
+      - sedge
+    volumes:
+      - ${EC_L2_DATA_DIR}:/alethia_reth/data
+      - ${EC_L2_JWT_SECRET_PATH}:/tmp/jwt/jwtsecret
+    ports:
+      - "{{.ElL2DiscoveryPort}}:{{.ElL2DiscoveryPort}}/tcp"
+      - "{{.ElL2DiscoveryPort}}:{{.ElL2DiscoveryPort}}/udp"
+      - "{{.ElL2MetricsPort}}:{{.ElL2MetricsPort}}"{{if .MapAllPorts}}
+      - "{{.ElL2ApiPort}}:{{.ElL2ApiPort}}"
+      - "{{.ElL2AuthPort}}:{{.ElL2AuthPort}}"{{end}}
+    expose:
+      - {{.ElL2ApiPort}}
+      - {{.ElL2AuthPort}}
+    command:
+      - ./alethia-reth
+      - node
+      - --chain=${ALETHIA_RETH_CHAIN}
+      - --datadir=/alethia_reth/data
+      - --log.file.directory=/alethia_reth/data/logs
+      - --ipcpath=/alethia_reth/data/reth.ipc
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port={{.ElL2ApiPort}}
+      - --http.corsdomain=*
+      - --http.api=debug,eth,net,web3,txpool,trace,rpc
+      - --ws
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.origins=*
+      - --ws.api=debug,eth,net,web3,txpool,trace,rpc
+      - --authrpc.addr=0.0.0.0
+      - --authrpc.port={{.ElL2AuthPort}}
+      - --authrpc.jwtsecret=/tmp/jwt/jwtsecret
+      - --port={{.ElL2DiscoveryPort}}
+      - --discovery.port={{.ElL2DiscoveryPort}}
+      - --enable-discv5-discovery
+      - --discovery.v5.port={{.ElL2DiscoveryPort}}
+      - --bootnodes=${EC_L2_BOOTNODES}
+      - --engine.persistence-threshold=128
+      - --engine.memory-block-buffer-target=128
+      - --rpc.eth-proof-window=1209600
+      - --metrics=0.0.0.0:{{.ElL2MetricsPort}}{{range $flag := .ElL2ExtraFlags}}
+      - --{{$flag}}{{end}}{{if .LoggingDriver}}
+    logging:
+      driver: "{{.LoggingDriver}}"{{if eq .LoggingDriver "json-file"}}
+      options:
+        max-size: "10m"
+        max-file: "10"{{end}}{{end}}
+{{ end }}

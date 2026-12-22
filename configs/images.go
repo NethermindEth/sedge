@@ -56,6 +56,7 @@ var ClientImages struct {
 	}
 	TExecution struct {
 		TaikoGeth       Image `yaml:"taikogeth"`
+		AlethiaReth     Image `yaml:"alethiareth"`
 		TaikoNethermind Image `yaml:"taikonethermind"`
 	}
 	Surge struct {

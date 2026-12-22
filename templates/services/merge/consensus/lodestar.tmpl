@@ -15,6 +15,7 @@
     ports:
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/tcp"
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/udp"
+      - "{{.ClQuicPort}}:{{.ClQuicPort}}/udp"
       - "{{.ClMetricsPort}}:{{.ClMetricsPort}}/tcp"{{if .MapAllPorts}}
       - "{{.ClApiPort}}:{{.ClApiPort}}"{{end}}
     expose:
@@ -33,6 +34,7 @@
       - --logFileLevel=${CC_LOG_LEVEL}{{with .FeeRecipient}}
       - --suggestedFeeRecipient=${FEE_RECIPIENT}{{end}}
       - --port={{.ClDiscoveryPort}}
+      - --quicPort={{.ClQuicPort}}
       - --rest=true
       - --rest.address=0.0.0.0
       - --rest.port={{.ClApiPort}}

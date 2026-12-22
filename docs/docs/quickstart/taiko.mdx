@@ -43,15 +43,16 @@ sedge generate taiko-full-node --network mainnet
 :::tip
 
 **Supported Execution Clients**:
-- op-nethermind
-- op-geth
+- taiko-nethermind
+- taiko-geth
+- alethia-reth
 
-You can set the execution client using the `--l2-execution` flag. If you don't specify an execution client, Sedge will chose one randomly.
+You can set the execution client using the `--l2-execution` flag. If you don't specify an execution client, Sedge will choose one randomly.
 
 Alternatively, you can set the docker image for the execution client using the `--l2-execution '<CLIENT>:<DOCKER_IMAGE>'` syntax.
 :::
 
-This command will create a new directory with all the necessary configuration files for running a Taiko node on the mainnet. If you want to run a node on the testnet (Hekla), use `--network holesky` instead.
+This command will create a new directory with all the necessary configuration files for running a Taiko node on the mainnet. If you want to run a node on the testnet (Taiko Hoodi), use `--network hoodi` instead.
 
 :::info
 
@@ -67,7 +68,7 @@ Setting `--execution-api-url` and `--consensus--url`flag, will only generate exe
 
 This is useful if you already have an endpoint for the execution node. It will save synchronization time.
 
-For example you can set: `sedge generate taiko-full-node --execution-api-url http://execution:port --consensus-url http://consensus:port -n holesky --l2-execution taiko-nethermind`
+For example you can set: `sedge generate taiko-full-node --execution-api-url http://execution:port --consensus-url http://consensus:port -n hoodi --l2-execution taiko-nethermind`
 
 :::
 
