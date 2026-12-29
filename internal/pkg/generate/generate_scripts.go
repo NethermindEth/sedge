@@ -219,6 +219,7 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		"ELAuth":            configs.DefaultAuthPortEL,
 		"ELWS":              configs.DefaultWSPortEL,
 		"CLDiscovery":       configs.DefaultDiscoveryPortCL,
+		"CLQuic":            configs.DefaultQuicPortCL,
 		"CLMetrics":         configs.DefaultMetricsPortCL,
 		"CLApi":             configs.DefaultApiPortCL,
 		"CLAdditionalApi":   configs.DefaultAdditionalApiPortCL,
@@ -384,6 +385,7 @@ func ComposeFile(gd *GenData, at io.Writer) error {
 		ElAuthPort:          gd.Ports["ELAuth"],
 		ElWsPort:            gd.Ports["ELWS"],
 		ClDiscoveryPort:     gd.Ports["CLDiscovery"],
+		ClQuicPort:          gd.Ports["CLQuic"],
 		ClMetricsPort:       gd.Ports["CLMetrics"],
 		ClApiPort:           gd.Ports["CLApi"],
 		ClAdditionalApiPort: gd.Ports["CLAdditionalApi"],
@@ -593,6 +595,14 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		arbChainspec = arbCfg.chainspec
 		arbSnapshotURL = arbCfg.effectiveSnapshotURL
 	}
+	parentChainRPCURL := gd.ParentChainRPCURL
+	if parentChainRPCURL == "" {
+		parentChainRPCURL = executionApiUrl
+	}
+	parentChainBeacon := gd.ParentChainBeacon
+	if parentChainBeacon == "" {
+		parentChainBeacon = consensusApiUrl
+	}
 
 	executionWSApiURL := ""
 	if len(executionApiUrl) > 0 {
@@ -621,9 +631,9 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		TaikoImageVersion:          taikoImage,
 		SurgeImageVersion:          surgeImage,
 		ElDataDir:                  "./" + configs.ExecutionDir,
-		CcImage:                    imageOrEmpty(cls[consensus], gd.LatestVersion),
+		CcImage:                    networkImage(gd.Network, cls[consensus], gd.LatestVersion),
 		CcDataDir:                  "./" + configs.ConsensusDir,
-		VlImage:                    imageOrEmpty(cls[validator], gd.LatestVersion),
+		VlImage:                    networkImage(gd.Network, cls[validator], gd.LatestVersion),
 		VlDataDir:                  "./" + configs.ValidatorDir,
 		ExecutionApiURL:            executionApiUrl,
 		ExecutionAuthURL:           executionAuthUrl,
@@ -653,8 +663,8 @@ func EnvFile(gd *GenData, at io.Writer) error {
 		ArbDataDir:                 "./" + configs.ArbitrumDir,
 		ArbChainspec:               arbChainspec,
 		ArbSnapshotURL:             arbSnapshotURL,
-		ParentChainRPCURL:          gd.ParentChainRPCURL,
-		ParentChainBeacon:          gd.ParentChainBeacon,
+		ParentChainRPCURL:          parentChainRPCURL,
+		ParentChainBeacon:          parentChainBeacon,
 	}
 
 	// Save to writer
@@ -827,6 +837,16 @@ func latestTag(cls *clients.Client) (string, bool) {
 		return "", false
 	}
 	return "latest", true
+}
+
+// networkImage returns the image of the client for the network, which differs from the default one
+// when the stable release doesn't work there. Custom images are kept.
+func networkImage(network string, cls *clients.Client, latest bool) string {
+	if network == configs.NetworkHoodi && cls != nil && cls.Name == "lighthouse" && !cls.Modified {
+		// Stable releases have the Gloas fork, active on hoodi, disabled. Remove it when v8.4.0 is released.
+		return "sigp/lighthouse:v8.4.0-rc.2"
+	}
+	return imageOrEmpty(cls, latest)
 }
 
 // imageOrEmpty returns the image of the client if it is not nil, otherwise returns an empty string

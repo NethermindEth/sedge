@@ -28,6 +28,7 @@
     - --network={{if .SplittedNetwork}}${EL_NETWORK}{{else}}${NETWORK}{{end}}{{end}}
     - --data-path=/var/lib/besu/data{{if .ECBootnodes}}
     - --bootnodes={{.ECBootnodes}}{{end}}
+    - --p2p-port={{.ElDiscoveryPort}}
     - --metrics-enabled=true
     - --metrics-host=0.0.0.0
     - --metrics-port={{.ElMetricsPort}}

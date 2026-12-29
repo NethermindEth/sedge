@@ -141,6 +141,8 @@ func (c *Client) SetTaikoExecutionImage(image string) {
 	switch c.Name {
 	case "taikogeth":
 		c.Image = valueOrDefault(image, configs.ClientImages.TExecution.TaikoGeth.String())
+	case "alethiareth":
+		c.Image = valueOrDefault(image, configs.ClientImages.TExecution.AlethiaReth.String())
 	case "taikonethermind":
 		c.Image = valueOrDefault(image, configs.ClientImages.TExecution.TaikoNethermind.String())
 	}

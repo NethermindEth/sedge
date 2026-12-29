@@ -17,6 +17,7 @@ As you need to keep both execution and consensus layers (consensus and validator
 
 - Check with client documentation to ensure the hardware you want to use is sufficient and supported.
 - Resource usage can vary significantly between clients. Research the different clients if you're working with resource constraints.
+- Erigon needs at least 32 GB of RAM on Mainnet. With 16 GB it is killed by the kernel in a loop and never syncs.
 
 ### Internet
 

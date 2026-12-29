@@ -103,6 +103,8 @@ Happy Staking!
 	CustomValidatorImagesWarning            = "You are using custom images for the validator client!!! Make sure this is intended. Also check these images are correct and available from this device otherwise the setup will fail or have an unexpected behavior."
 	CustomDistributedValidatorImagesWarning = "You are using custom images for the distributed validator client!!! Make sure this is intended. Also check these images are correct and available from this device otherwise the setup will fail or have an unexpected behavior."
 	MapAllPortsWarning                      = "You are mapping all ports for the clients!!! Make sure this is intended. This could make the clients vulnerable to attacks. Be sure to setup a firewall."
+	ErigonMemoryWarning                     = "Erigon needs at least 32 GB of RAM on mainnet. On smaller machines it is killed by the kernel in a loop and never syncs. Choose another execution client if this machine has less memory."
+	OpGethEndOfSupportWarning               = "op-geth reached its end of support on 2026-05-31 and can't follow the OP Stack chains since the Karst upgrade. Use op-reth or op-nethermind instead. See https://docs.optimism.io/notices/archive/op-geth-deprecation"
 	CheckpointUrlUsedWarning                = "A Checkpoint Sync Url will be used for the consensus node. Using %s ."
 	NoBootnodesFound                        = "No bootnodes found in %s env file "
 	UnableToCheckVersion                    = "Unable to check for new Version. Please check manually at " +

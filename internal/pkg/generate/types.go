@@ -146,6 +146,7 @@ type DockerComposeData struct {
 	ElL2ApiPort             uint16
 	ElL2AuthPort            uint16
 	ClDiscoveryPort         uint16
+	ClQuicPort              uint16
 	ClMetricsPort           uint16
 	ClApiPort               uint16
 	ClAdditionalApiPort     uint16

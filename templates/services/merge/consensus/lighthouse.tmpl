@@ -19,6 +19,7 @@
     ports:
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/tcp"
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/udp"
+      - "{{.ClQuicPort}}:{{.ClQuicPort}}/udp"
       - "{{.ClMetricsPort}}:{{.ClMetricsPort}}/tcp"{{if .MapAllPorts}}
       - "{{.ClApiPort}}:{{.ClApiPort}}"{{end}}
     expose:
@@ -30,6 +31,7 @@
       - --disable-upnp
       - --datadir=/var/lib/lighthouse
       - --port={{.ClDiscoveryPort}}
+      - --quic-port={{.ClQuicPort}}
       - --http
       - --http-address=0.0.0.0
       - --http-port={{.ClApiPort}}{{if not .CustomConsensusConfigs}}

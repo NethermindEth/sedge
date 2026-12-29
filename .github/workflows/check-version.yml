@@ -3,7 +3,10 @@ name: Check Docker images for updates
 on:
   push:
     branches:
-      - develop
+      - core
+  # Scheduled runs only start from the default branch
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -12,9 +15,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Sedge repo
-        uses: actions/checkout@v4
-
       - name: Authenticate App
         id: gh-app
         uses: actions/create-github-app-token@v1
@@ -22,17 +22,21 @@ jobs:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
+      - name: Checkout Sedge repo
+        uses: actions/checkout@v4
+        with:
+          ref: core
+
       - name: Run update check script
-        run: chmod +x ./scripts/check-image-updates.sh && ./scripts/check-image-updates.sh
-        env:
-          PAT: ${{ steps.gh-app.outputs.token }}
+        run: python3 scripts/update_client_images.py
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
           token: ${{ steps.gh-app.outputs.token }}
-          commit-message: Update image versions to latest version.
+          commit-message: "chore: update client images"
           title: "[Update] Update image versions"
-          reviewers: AntiD2ta, adriantpaez, stdevMac, cbermudez97 
+          reviewers: AntiD2ta, adriantpaez, stdevMac, cbermudez97
+          base: core
           branch: feature/update-container-images
           draft: false

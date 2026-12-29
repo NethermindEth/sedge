@@ -15,6 +15,7 @@
     ports:
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/tcp"
       - "{{.ClDiscoveryPort}}:{{.ClDiscoveryPort}}/udp"
+      - "{{.ClQuicPort}}:{{.ClQuicPort}}/udp"
       - "{{.ClMetricsPort}}:{{.ClMetricsPort}}/tcp"{{if .MapAllPorts}}
       - "{{.ClApiPort}}:{{.ClApiPort}}"
       - "{{.ClAdditionalApiPort}}:{{.ClAdditionalApiPort}}"{{end}}
@@ -29,6 +30,7 @@
       - --bootstrap-node={{$enr}}{{end}}
       - --p2p-tcp-port={{.ClDiscoveryPort}}
       - --p2p-udp-port={{.ClDiscoveryPort}}
+      - --p2p-quic-port={{.ClQuicPort}}
       - --jwt-secret=/tmp/jwt/jwtsecret
       - --rpc-host=0.0.0.0
       - --rpc-port={{.ClAdditionalApiPort}}

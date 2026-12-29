@@ -36,6 +36,9 @@
       - --authrpc.addr=0.0.0.0
       - --authrpc.port={{.ElL2AuthPort}}
       - --authrpc.jwtsecret=/tmp/jwt/jwtsecret
+      - --port={{.ElL2DiscoveryPort}}
+      - --discovery.port={{.ElL2DiscoveryPort}}
+      - --discovery.v5.port={{.ElL2DiscoveryPort}}
       - --metrics=0.0.0.0:{{.ElL2MetricsPort}}
       - --chain=${RETH_NETWORK}
       - --rollup.sequencer-http=${OP_SEQUENCER_HTTP}

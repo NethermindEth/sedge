@@ -16,7 +16,7 @@ new client.
 2. Add what is going to be the environment vars for the docker compose file under each of the supported networks for this
 new client, for example:
  - `templates/envs/[network]/consensus/new_client.tmpl`
-3. Update the script that checks for updates on the images at `scripts/check-image-updates.sh`.
+3. Add its image to `configs/client_images.yaml` and a setup that uses it to `scripts/check_client_flags.py`.
 4. Update documentation, including all the references on `docs/docs` folder, that are going to be displayed on Sedge
 official documentation, and on the `Readme.md`
 5. Add entry on the `CHANGELOG.md`
@@ -32,7 +32,7 @@ new client.
 2. Add what is going to be the environment vars for the docker compose file under each of the supported networks for this
 new client, for example:
  - `templates/envs/[network]/execution/new_client.tmpl`
-3. Update the script that checks for updates on the images at `scripts/check-image-updates.sh`.
+3. Add its image to `configs/client_images.yaml` and a setup that uses it to `scripts/check_client_flags.py`.
 4. Update documentation, including all the references on `docs/docs` folder, that are going to be displayed on Sedge
 official documentation, and on the `Readme.md`
 5. Add entry on the `CHANGELOG.md`
@@ -49,7 +49,7 @@ all the keystores in the right place.
 3. Add what is going to be the environment vars for the docker compose file under each of the supported networks for this
 new client, for example:
  - `templates/envs/[network]/validator/new_client.tmpl`.
-4. Update the script that check for updates on the images at `scripts/check-image-updates.sh`.
+4. Add its image to `configs/client_images.yaml` and a setup that uses it to `scripts/check_client_flags.py`.
 5. Update documentation, including all the references on `docs/docs` folder, that are going to be displayed on Sedge
 official documentation, and on the `Readme.md`
 6. Add entry on the `CHANGELOG.md`

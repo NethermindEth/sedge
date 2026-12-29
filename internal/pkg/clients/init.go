@@ -54,6 +54,7 @@ var AllClients map[string][]string = map[string][]string{
 	},
 	"texecution": {
 		"taikogeth",
+		"alethiareth",
 		"taikonethermind",
 	},
 	"surge": {
